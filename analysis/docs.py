@@ -1,0 +1,108 @@
+import json
+from docx import Document
+from docx.shared import Pt,Inches,RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+S=json.load(open('out/stats.json'))
+INK=RGBColor(0x2a,0x22,0x36);V=RGBColor(0x4b,0x35,0x70);R=RGBColor(0xd4,0x47,0x5f)
+def base(margin=0.7):
+    doc=Document(); s=doc.sections[0]; s.page_width=Inches(8.5); s.page_height=Inches(11)
+    for a in ['left_margin','right_margin']: setattr(s,a,Inches(margin))
+    s.top_margin=Inches(0.55); s.bottom_margin=Inches(0.5)
+    st=doc.styles['Normal']; st.font.name='Calibri'; st.font.size=Pt(10.5); st.paragraph_format.space_after=Pt(4)
+    return doc
+def P(doc,t='',b=False,sz=None,col=None,after=None,it=False,al=None):
+    p=doc.add_paragraph(); r=p.add_run(t); r.bold=b; r.italic=it
+    if sz: r.font.size=Pt(sz)
+    if col: r.font.color.rgb=col
+    if after is not None: p.paragraph_format.space_after=Pt(after)
+    if al: p.alignment=al
+    return p
+def H(doc,t): 
+    p=P(doc,t,b=True,sz=12.5,col=V,after=2); p.paragraph_format.space_before=Pt(7); return p
+def B(doc,t,lead=None):
+    p=doc.add_paragraph(style='List Bullet'); p.paragraph_format.space_after=Pt(2)
+    if lead: r=p.add_run(lead+' '); r.bold=True
+    p.add_run(t); return p
+FOOT='Sample made by Manvi Sharma from public NASA ASRS flight attendant reports (Jan 2019 to Aug 2026). It is not Breeze data and not company policy. Counts are voluntary reports, not a count of events.'
+# ---- monthly
+d=base()
+P(d,'INFLIGHT SAFETY NEWSLETTER',b=True,sz=10,col=V,after=0)
+P(d,'Doors and slides: the trend to watch on the ground',b=True,sz=21,col=INK,after=2)
+P(d,'Sample monthly edition | Written for flight attendants | Source: public NASA ASRS reports',it=True,sz=9.5,after=6)
+H(d,'What we saw')
+P(d,f"Flight attendants filed 132 door and slide reports in 2025. In 2024 it was 14. Since 2019, {S['door_total']} reports involve a door or an escape slide, and {S['door_parked']} of them happened while the aircraft was parked. This is the biggest shift in the reports we looked at.")
+d.add_picture('out/door_q.png',width=Inches(6.6))
+H(d,'What the reports describe')
+B(d,'about 97 reports mention gate, ramp, catering or ground staff at the door.','Ground contact:')
+B(d,'about 110 mention an armed door, or automatic mode.','Door mode:')
+B(d,'about 117 mention the disarm step or the cross-check.','Disarm and cross-check:')
+B(d,'about 75 mention a slide that inflated or deployed.','Slides:')
+P(d,'One report can match more than one line, so the numbers overlap.',it=True,sz=9.5,after=2)
+H(d,'Lesson learned')
+P(d,'Most of these events are not equipment failures. They happen in the minutes around arrival and departure, when several people are working at the door at once. The simple habits matter most: know the door mode, say it out loud, and do not open a door until the cross-check is done.')
+H(d,'Quick reminders')
+B(d,'Before you open a door at the gate, confirm it is disarmed and say "disarmed and cross-checked" to your partner.')
+B(d,'If ground staff approach a door that is still armed, call it out and stop them first.')
+B(d,'If a door or slide event happens, tell the captain and report it. Reporting is not about blame. It shows us where the process needs help.')
+B(d,'Follow your airline manual and your lead. This newsletter is a reminder, not a procedure.')
+P(d,FOOT,it=True,sz=8.5,col=RGBColor(0x6e,0x64,0x80),after=0)
+d.save('out/Inflight_Safety_Newsletter_SAMPLE_Monthly.docx')
+# ---- quarterly injury
+d=base()
+P(d,'INFLIGHT OJI AND INJURY NEWSLETTER',b=True,sz=10,col=V,after=0)
+P(d,'How flight attendants get hurt, and what helps',b=True,sz=21,col=INK,after=2)
+P(d,'Sample quarterly edition | Written for flight attendants | Source: public NASA ASRS reports',it=True,sz=9.5,after=6)
+H(d,'The big picture')
+P(d,f"Of {S['n']:,} flight attendant reports, 146 are about illness or injury. In about {S['crew_inj']} of them a flight attendant was the one hurt. That is a small group, so we do not call it a trend. Crew injury reports stayed between 0 and 12 a year, with no clear rise or fall.")
+d.add_picture('out/injury_mech.png',width=Inches(6.6))
+H(d,'What stands out')
+B(d,'23 reports describe being hit by or against something: a door, cart, seat or overhead bin.','Struck by an object:')
+B(d,'19 reports involve bags or overhead bins.','Lifting:')
+B(d,'13 reports involve hot liquid, an oven or a burn.','Burns:')
+B(d,'12 reports are falls, slips or trips. Nine mention turbulence and seven mention a cart.','Falls and turbulence:')
+B(d,f"Most happen in the seating area (21 reports) or at the jumpseat (15). By phase, descent and landing has the most (11), then takeoff and climb (9).",'Where and when:')
+H(d,'What helps')
+B(d,'Park and brake carts every time. Never leave one moving on its own.')
+B(d,'Brace and sit when the seat belt sign comes on. Do not finish "one more thing" in turbulence.')
+B(d,'Ask a passenger or a coworker to help with heavy bags. Lift with your legs, not your back.')
+B(d,'Use the jumpseat harness fully, especially for takeoff and landing.')
+B(d,'Treat hot ovens and liquids as hot. Use mitts and carry less at once.')
+B(d,'Report every injury, even a small one, and tell your lead before the next flight. Early reports show us what to fix.')
+H(d,'For the next edition')
+P(d,'We will track injury reports by quarter and watch for any one cause that starts to grow. If you have an idea that would make your work safer, send it in. It is welcome.')
+P(d,FOOT+' "Flight attendant hurt" is found by keywords in the report text, so the count is approximate.',it=True,sz=8.5,col=RGBColor(0x6e,0x64,0x80),after=0)
+d.save('out/Inflight_Injury_Newsletter_SAMPLE_Quarterly.docx')
+# ---- methods
+d=base(0.8)
+P(d,'DATA SOURCES, DEFINITIONS AND METHODS',b=True,sz=10,col=V,after=0)
+P(d,'Inflight Safety Trend Pack',b=True,sz=20,col=INK,after=2)
+P(d,'Version 1 | Prepared by Manvi Sharma | A practice analysis on public data, not Breeze data',it=True,sz=9.5,after=4)
+H(d,'1. Purpose')
+P(d,'To show how cabin safety reports can be turned into trends, newsletters and a tracker, and how the work is written down so the next reviewer gets the same answer.')
+H(d,'2. Data source')
+B(d,'NASA Aviation Safety Reporting System (ASRS), Database Online. Voluntary, confidential reports. NASA does not verify them.')
+B(d,'File 1: flight attendant reports, Jan 2019 to Aug 2026. 1,491 reports, all air carriers, 1,449 under Part 121.')
+B(d,'File 2: Airbus A220 reports, any reporter, same dates. 36 reports, mostly from pilots. Too few for trends, so it is only a side note.')
+B(d,'Airline names are removed by ASRS, so no report can be tied to Breeze.')
+H(d,'3. Definitions')
+B(d,'One row is one ASRS report (ACN). Month comes from the report date.')
+B(d,'Event group: each report is placed in one group, in this order: smoke, fire or fumes; illness or injury; passenger misconduct; hazardous materials; equipment problem; procedure or policy deviation; other. A report with several event types goes in the first group that matches.')
+B(d,'Door or slide report: the aircraft component field contains "Door" or "Escape Slide".')
+B(d,'Crew injury report: an illness or injury report whose text says a flight attendant was hurt. Found by keywords, so approximate.')
+B(d,'Phase of flight: the first phase listed, grouped into parked, taxi, takeoff and climb, cruise, descent and landing, other.')
+B(d,'Themes in the newsletters (ground staff, armed door, disarm, slide) are keyword counts on the narrative. One report can count in more than one theme.')
+H(d,'4. Method')
+B(d,'Read the two-row ASRS header and join it into one column name.')
+B(d,'Count reports by month, quarter, year, event group, phase and human factor tag.')
+B(d,'Compare periods by raw counts. Check any jump by reading a sample of the reports before writing about it.')
+B(d,'Write the newsletters from the checked counts, in plain words, with the limits stated.')
+H(d,'5. Limits')
+B(d,'Reports are voluntary. A rise in reports can mean more events, more reporting, or a change in how reports are processed. The 2025 door jump should be checked against company data before acting on it.')
+B(d,'2020 has a spike (493 reports) with many mentions of masks and passenger conduct. It is a special year.')
+B(d,'2023 to 2024 has few reports, and the latest months are low because reports arrive late.')
+B(d,'No flight counts are in the data, so there are no rates per flight.')
+B(d,'Keyword themes can miss or over-count. They show direction, not exact numbers.')
+H(d,'6. How to repeat it')
+P(d,'Export the same ASRS searches, run analysis.py (Python, pandas), then rebuild the newsletters and dashboard. The code and the tables are in the repository.')
+P(d,'Questions to ask before presenting to leadership or the FAA: what is the source, what counts as a case, what could change the number, and what do we not know?',it=True,after=0)
+d.save('out/Inflight_Methods_Note.docx')
