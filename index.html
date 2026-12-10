@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inflight Safety Trend Pack: what flight attendants report</title>
+<meta name="description" content="A sample inflight safety trend pack built from 1,491 public NASA ASRS flight attendant reports: trends, newsletters, a risk tracker and a methods note.">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<header class="mast"><div class="wrap mast-in">
+ <a class="wordmark" href="#top"><b>MS</b><span>Inflight Safety Trend Pack<br><small style="font:400 13px var(--sans);color:var(--mut)">Public NASA ASRS reports</small></span></a>
+ <nav class="views"><a href="#explore">Explore</a><a href="#doors">Doors</a><a href="#injuries">Injuries</a><a href="#why">Causes</a><a href="#sra">Risk tracker</a><a href="#pack">Newsletters</a></nav>
+</div></header>
+<main id="top" class="wrap">
+<div class="hero">
+ <div class="brand">A sample analysis by Manvi Sharma</div>
+ <h1>What flight attendants <em>report</em></h1>
+ <p class="lede">Door and slide reports went from <b id="h24">14</b> in 2024 to <b id="h25">132</b> in 2025, and almost all of them happened <b>on the ground</b>.</p>
+ <p class="dek">Built from 1,491 public flight attendant reports in NASA's Aviation Safety Reporting System, January 2019 to August 2026. It shows how cabin safety reports can become trends, newsletters and a risk tracker. It is not airline data.</p>
+ <div class="glance" id="glance"></div>
+</div>
+
+<section id="explore">
+ <p class="kick">Explore</p><h2>Slice the reports</h2>
+ <p class="sec-lede">Pick a year, an event type or a phase of flight. Every chart and the report list below update together.</p>
+ <div class="card">
+  <div class="filters">
+   <label>Year<select id="f-year"></select></label>
+   <label>Phase of flight<select id="f-phase"></select></label>
+   <label>Focus<select id="f-focus"><option value="all">All reports</option><option value="door">Door and slide reports</option><option value="inj">Crew hurt</option></select></label>
+  </div>
+  <div class="chips" id="chips" aria-label="Event group"></div>
+  <p class="match" id="match"></p>
+  <div class="grid2">
+   <div><div class="chart tall"><canvas id="c-month"></canvas></div></div>
+   <div><div class="chart tall"><canvas id="c-group"></canvas></div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Matching reports</h3><p class="sub">Short ASRS summaries. Search the text, 12 shown.</p>
+  <div class="filters"><label>Search<input type="search" id="q" placeholder="slide, smoke, cart..."></label></div>
+  <div class="tw"><table><thead><tr><th>ACN</th><th>Month</th><th>Event group</th><th>Phase</th><th>Summary</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </div>
+</section>
+
+<section id="doors">
+ <p class="kick">The trend</p><h2>Doors and slides, on the ground</h2>
+ <p class="sec-lede">Reports that name a door or an escape slide rose sharply from 2025. Most describe arrival or departure at the gate, when several people work at the door at once.</p>
+ <div class="grid2">
+  <div class="card"><h3>Door and slide reports by quarter</h3><div class="chart"><canvas id="c-door"></canvas></div></div>
+  <div class="card"><h3>What the reports mention</h3><p class="sub">Keyword counts on the text. One report can match several lines.</p><div class="chart"><canvas id="c-dsub"></canvas></div></div>
+ </div>
+ <div class="note"><b>Read with care.</b> More reports can mean more events, more reporting, or a change in how reports are processed. Check against company data before acting.</div>
+</section>
+
+<section id="injuries">
+ <p class="kick">Injuries</p><h2>How flight attendants get hurt</h2>
+ <p class="sec-lede">About 46 reports say a flight attendant was hurt. That is too few to call a trend, but it shows where the hurt happens.</p>
+ <div class="grid2">
+  <div class="card"><h3>What the injury reports describe</h3><div class="chart"><canvas id="c-inj"></canvas></div></div>
+  <div class="card"><h3>Where the crew member was</h3><div class="chart"><canvas id="c-loc"></canvas></div></div>
+ </div>
+</section>
+
+<section id="why">
+ <p class="kick">Causes</p><h2>What the reporters say went wrong</h2>
+ <p class="sec-lede">ASRS tags each report with human factors. Communication and situational awareness lead the list, which is why the newsletters focus on clear call-outs.</p>
+ <div class="card"><h3>Human factor tags (a report can have several)</h3><div class="chart tall"><canvas id="c-hf"></canvas></div></div>
+</section>
+
+<section id="sra">
+ <p class="kick">Risk tracker</p><h2>From a trend to an action</h2>
+ <p class="sec-lede">A sample safety risk assessment tracker. Each hazard has evidence, a risk score, an owner role and the proof needed to close it.</p>
+ <div class="card"><div class="tw"><table class="sra"><thead><tr><th>ID</th><th>Hazard</th><th>Evidence</th><th>Risk</th><th>Mitigation</th><th>Status</th></tr></thead><tbody id="sra"></tbody></table></div><p class="sub" style="margin-top:10px">Risk = severity x likelihood. Sample only, not company policy.</p></div>
+</section>
+
+<section id="pack">
+ <p class="kick">The pack</p><h2>Newsletters, tracker and method</h2>
+ <p class="sec-lede">The same analysis, written for crew and for leadership.</p>
+ <div class="dl">
+  <a href="downloads/Inflight_Safety_Newsletter_SAMPLE_Monthly.docx"><b>Monthly Safety Newsletter</b><span>One page for crew: the door trend, lessons and reminders.</span></a>
+  <a href="downloads/Inflight_Injury_Newsletter_SAMPLE_Quarterly.docx"><b>Quarterly Injury Newsletter</b><span>How crew get hurt and what helps.</span></a>
+  <a href="downloads/Inflight_SRA_Tracker_and_Trend_Tables_SAMPLE.xlsx"><b>SRA tracker and trend tables</b><span>Excel workbook with the tracker and monthly, quarterly and yearly counts.</span></a>
+  <a href="downloads/Inflight_Methods_Note.docx"><b>Data sources, definitions and methods</b><span>So the result is the same next review and can be explained.</span></a>
+ </div>
+ <div class="note" style="margin-top:18px"><b>Airbus A220 side note.</b> The A220 export has only <span id="a-n"></span> reports, mostly from pilots, so it is too small for trends. Airline names are removed in ASRS, so no report can be tied to a specific airline.</div>
+</section>
+
+<section>
+ <p class="kick">Limits</p><h2>What this does not show</h2>
+ <div class="card"><ul class="lim">
+  <li>Reports are voluntary and unverified. They are not a count of events.</li>
+  <li>There are no flight counts, so there are no rates per flight.</li>
+  <li>2020 is unusual, with 493 reports and many on passenger conduct and masks. The latest months are low because reports arrive late.</li>
+  <li>Themes are keyword counts on the report text. They show direction, not exact numbers.</li>
+  <li>This is not Breeze data and not company policy.</li>
+ </ul></div>
+</section>
+</main>
+<footer><div class="wrap">Data: NASA Aviation Safety Reporting System (public). Analysis, writing and design by Manvi Sharma. Code is in the <a href="https://github.com/maanvisharmaa99-debug/inflight-safety-trend-pack/tree/main/analysis">analysis folder on GitHub</a>.</div></footer>
+<script src="js/chart.umd.js"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
